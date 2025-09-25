@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{TAP.css}">
+    <title>TAP Project</title>
+</head>
+<body>
+  <div>
+    <nav class="navbar navbar-light" style="background-color:#195599; ">
+      <div class="container-fluid">
+        <div class="logo">
+          <i class="fa-solid fa-list " style="color: red;"></i>
+          <img th:src="@{/images/D&it.png}" style="height:70px; width:70px;">
+        </div>
+        <div class="text">
+          <h2><b>TRACK TAP BACKUP</b></h2>
+        </div>
+        <form class="d-flex">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-primary" type="submit" style="color: wheat;">Search</button>
+        </form>
+       </div>
+      </nav>
+     </div>
+    <div class="boxes">
+     <div class="box1">
+          <div class="slide">
+              <ul>
+                <li class="liststyle"> <a th:href="@{/BackupDetail}"  class="linkdesign"><i class="fa-solid fa-square-plus"></i>&nbsp;
+                  Backup Detail </a></li>
+                <li class="liststyle"> <a th:href="@{/Br}"  class="linkdesign"><i class="fa-solid fa-file"></i>&nbsp;
+                  Backup Report</a></li>
+                <li  class="liststyle"><a th:href="@{/register}" class="linkdesign"><i class="fa-solid fa-file"></i>&nbsp;
+                 Report</a></li>
+             </ul>
+          </div>
+        </div>
+     <div class="boxes">
+       <div class="box2"><h2>Backup Detail Entry</h2>
+    <div class="box3">
+    <form th:action = "@{/saveBackup}" th:object = "${employee}" method="post">
+    <div class="inputstyle">
+           <div class="col-md-4" id="inputbox">
+              <label class="form-label required"><b>Application Name :<span style="color: red;">*</span></b></label>
+              <input type="text" class="form-control" id="operatorId" th:field ="*{application_Name}" placeholder="Enter Application Name" required>
+           </div>
+           <div class="col-md-4" id="inputbox">
+             <label for="issue_to" class="form-label required"><b>Backup Type: <span style="color: red;">*</span></b></label> 
+               <select class="form-select" aria-label="Default select example" th:field ="*{backup_Type}">
+                    <option selected value="required">Backup Type</option>
+                    <option value="Manual">Manual</option>
+                    <option value="Automatic">Automatic</option>
+                </select>
+            </div>
+           <div class="col-md-3" id="inputbox">
+              <label class="form-label required"><b>Backup Duration in Minutes :<span style="color: red;">*</span> </b></label>
+              <input type="text" class="form-control" id="operatorId"  th:field ="*{backup_Duration_in_Minutes}" placeholder="Enter Backup Duration in Mins" required>
+           </div>
+      </div>
+      <div class="inputstyle">
+           <div class="col-md-4" id="inputbox">
+              <label class="form-label required"><b>Backup Frequency :<span style="color: red;">*</span> </b></label>
+              <select class="form-select" aria-label="Default select example" th:field ="*{backup_Frequency}">
+                    <option selected value="required">Backup Frequency</option>
+                    <option value="Daily">Daily</option>
+                    <option value="Weekly">Weekly</option>
+                    <option value="Monthly">Monthly</option>
+                    <option value="Bi-monthly">Bi-monthly</option>
+                    <option value="Yearly">Yearly</option>
+                </select>
+            </div>
+           <div class="col-md-4" id="inputbox">
+              <label class="form-label required"><b>Tape Drive Location:<span style="color: red;">*</span> </b></label>
+              <input type="text" class="form-control" id="operatorId" th:field ="*{tape_Drive_Loction}" placeholder="Enter Tape Drive Location" required>
+           </div>
+           <div class="col-md-3" id="inputbox">
+              <label for="issue_to" class="form-label required"><b>Backup Timestamp:<span style="color: red;">*</span></b></label> 
+              <input type="date" class="form-control" id="validTo" th:field ="*{backup_Timestamp}"   placeholder="Enter Backup Timestamp" required onchange="checkDate()" maxlength="10" min="2025-02-15">
+         </div>
+           
+       </div>
+        <div class="inputstyle">
+            <div class="col-md-4" id="inputbox">
+              <label for="issue_to" class="form-label required"><b>Network Infrastructure:<span style="color: red;">*</span></b></label> 
+              <input type="text" class="form-control" id="validTo"  th:field ="*{network_Infrastructure}" placeholder="Enter Network Infrastructure" required >
+            </div>
+            <div class="col-md-3" id="inputbox">
+              <label for="issue_to" class="form-label required"><b>Retention Period:<span style="color: red;">*</span></b></label> 
+              <input type="text" class="form-control" id="validTo"  th:field ="*{retention_Period}"  placeholder="Enter Retention Period" required >
+            </div>
+            <div class="col-md-3" id="inputbox">
+              <label for="issue_to" class="form-label required"><b>Backup Requested By:<span style="color: red;">*</span></b></label> 
+              <input type="text" class="form-control" id="validTo"  th:field ="*{backup_Requested_By}"  placeholder="Enter Backup Requested By " required >
+            </div>
+         </div>
+          <div class="inputstyle">
+            <div class="col-md-3" id="inputbox">
+              <label for="issue_to" class="form-label required"><b>Backup Taken By:<span style="color: red;">*</span></b></label> 
+              <input type="text" class="form-control" id="validTo"  th:field ="*{backup_Taken_by}" placeholder="Enter Backup Taken By" required >
+            </div>
+            <div class="col-md-4" id="inputbox">
+              <label for="issue_to" class="form-label required"><b>Source Server:<span style="color: red;">*</span></b></label> 
+              <input type="text" class="form-control" id="validTo"  th:field ="*{source_Server}"  placeholder="Enter Source Server/Computer IP/Name" required >
+            </div>
+           
+            <div class="col-md-3" id="inputbox">
+              <label for="issue_to" class="form-label required"><b>Status <span style="color: red;">*</span></b></label> 
+              <input type="text" class="form-control" id="validTo"  th:field ="*{status}"  placeholder="Enter Status" required >
+            </div>
+         </div>
+
+     <div style="margin-top: 30px;">
+         <div class="text-center">
+           <button type="submit" id="submit" class="btn btn-primary">Save
+           </button>
+         </div>
+     </div>
+     </form>
+    <footer style="margin-left: 400px;">
+      <small>(C) 2024 - Powered by TP Odisha IT Shared Service || All Rights Reserved.</small>
+    </footer>
+    </div>
+    </div>
+    </div>
+   </div>
+ </body>
+</html>

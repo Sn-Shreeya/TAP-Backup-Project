@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{TAP.css}">
+    <title>TAP Project</title>
+</head>
+<body>
+  <div>
+    <nav class="navbar navbar-light" style="background-color:#195599; ">
+      <div class="container-fluid">
+        <div class="logo">
+          <i class="fa-solid fa-list " style="color: red;"></i>
+          <img th:src="@{/images/D&it.png}" style="height:70px; width:70px;">
+        </div>
+        <div class="text">
+          <h2><b>TRACK TAP BACKUP</b></h2>
+        </div>
+        <form class="d-flex">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-primary" type="submit" style="color: wheat;">Search</button>
+        </form>
+       </div>
+      </nav>
+     </div>
+    <div class="boxes">
+     <div class="box1">
+          <div class="slide">
+              <ul>
+                <li class="liststyle"> <a th:href="@{/BackupDetail}"  class="linkdesign"><i class="fa-solid fa-square-plus"></i>&nbsp;
+                  Backup Detail </a></li>
+                <li class="liststyle"> <a th:href="@{/Br}"  class="linkdesign"><i class="fa-solid fa-file"></i>&nbsp;
+                  Backup Report</a></li>
+                <li  class="liststyle"><a th:href="@{/register}" class="linkdesign"><i class="fa-solid fa-file"></i>&nbsp;
+                 Report</a></li>
+             </ul>
+          </div>
+        </div>
+          <div class="box4">
+            <table id="example" class="table table-striped" style="width:100%">
+              <thead>
+                  <tr>
+                  <th>SL No.</th>
+                      <th>Application Name</th>
+                      <th>Backup Type</th>
+                      <th>Backup Duration in Minutes</th>
+                      <th>Backup Frequency</th>
+                      <th>Tape Drive Location</th>
+                      <th>Backup Timestamp</th>
+                      <th>Network Infrastructure</th>
+                      <th>Retention Period</th>
+                      <th>Backup Requested By</th>
+                      <th>Backup Taken By</th>
+                      <th>Source Server/Computer IP/Name</th>
+                      <th>Discom</th>
+                      <th>Status</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr th:each="emp: ${employee}">
+                  <td  th:text="${empStat.index+1}"/>
+                      <td th:text = "${emp.application_Name}"></td>
+                      <td th:text = "${emp.backup_Type}"></td>
+                      <td th:text = "${emp.backup_Duration_in_Minutes}"></td>
+                      <td th:text = "${emp.backup_Frequency}"></td>
+                      <td th:text = "${emp.tape_Drive_Loction}"></td>
+                      <td th:text = "${emp.backup_Timestamp}"></td>
+                      <td th:text = "${emp.network_Infrastructure}"></td>
+                      <td th:text = "${emp.retention_Period}"></td>
+                      <td th:text = "${emp.backup_Requested_By}"></td>
+                      <td th:text = "${emp.backup_Taken_by}"></td>
+                      <td th:text = "${emp.source_Server}"></td>
+                      <td th:text = "${emp.discom}"></td>
+                      <td th:text = "${emp.status}"></td>
+                  </tr>
+                </tbody>
+             </table>   
+          </div>
+      </div> 
+   </body>
+</html> 
+                 <!--  <tr>
+                      <td>2</td>
+                      <td>Incremental Backup</td>
+                      <td>Weekly</td>
+                      <td>Bandwidth</td>
+                      <td>TPCODL</td>
+                      <td></td>
+                      <td>2025-<br>12-01</td>
+                      <td>Active</td>
+                      <td>
+                         <div>
+                           <a
+                             data-mocGroup="11" data-name1="Ravi Kumar" href="/mobile-operation-crew-dev/editUserDetails?userId=RAVI.KUMAR&amp;mocGroup=11&amp;userRole=Operator&amp;userName=Ravi%20Kumar" 
+                             class="btn btn-warning btn-sm" data-toggle="tooltip" title="edit Moc User"><i class="fa fa-edit" aria-hidden="true"></i></a>
+                                      
+                            <a
+                              href="/mobile-operation-crew-dev/deactivateUser?userId=RAVI.KUMAR&amp;mocGroup=11&amp;userRole=Operator"
+                              class="btn btn-danger btn-sm"  data-toggle="tooltip" title="Deactivate"> <i class="fa fa-trash-o"aria-hidden="true"></i></a>
+                           </div>
+                      </td>
+                  </tr>
+                  <tr>
+                      <td>3</td>
+                      <td>Differential Backup</td>
+                      <td>Monthly</td>
+                      <td>Switches</td>
+                      <td>TPCODL</td>
+                      <td></td>
+                      <td>2025-<br>12-01</td>
+                      <td>Active</td>
+                      <td><a
+                        data-mocGroup="1" 
+                        data-name1="BIJAYA BASANTA BEHERA" 
+                        href="/mobile-operation-crew-dev/editUserDetails?userId=BIJAYA.BEHERA&amp;mocGroup=1&amp;userRole=Admin&amp;userName=BIJAYA%20BASANTA%20BEHERA" 
+                        class="btn btn-warning btn-sm disabled" data-toggle="tooltip" title="edit Moc User"><i class="fa fa-edit"
+                          aria-hidden="true"></i></a>
+                          
+                      <a
+                         href="/mobile-operation-crew-dev/deactivateUser?userId=BIJAYA.BEHERA&amp;mocGroup=1&amp;userRole=Admin" class="btn btn-danger btn-sm disabled"  data-toggle="tooltip" title="Deactivate">
+                        <i class="fa fa-trash-o" aria-hidden="true"></i></a>
+                     </div>
+                    </td>
+                    <tr>
+                        <td>4</td>
+                        <td>Incremental Backup</td>
+                        <td>Daily</td>
+                        <td>Bandwidth</td>
+                        <td>TPCODL</td>
+                        <td></td>
+                        <td>2025-<br>12-01</td>
+                        <td>Inactive</td>
+                        <td><div class="reactivateUsr">
+                          <a
+                              href="/mobile-operation-crew-dev/reactivateuser?userId=RAMAKANTA.SAHOO&amp;mocGroup=5&amp;userRole=Operator"
+                               class="btn btn-success btn-sm"  data-toggle="tooltip" title="Activa"> <i class="fa  fa-check" caria-hidden="true"></i></a></div></td>
+                     </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Full backup</td>
+                        <td>Weekly</td>
+                        <td>Switches</td>
+                        <td>TPCODL</td>
+                        <td></td>
+                        <td>2025-<br>12-01</td>
+                        <td>Active</td>
+                        <td>
+                           <div>
+                             <a
+                               data-mocGroup="11" data-name1="Ravi Kumar" href="/mobile-operation-crew-dev/editUserDetails?userId=RAVI.KUMAR&amp;mocGroup=11&amp;userRole=Operator&amp;userName=Ravi%20Kumar" 
+                               class="btn btn-warning btn-sm" data-toggle="tooltip" title="edit Moc User"><i class="fa fa-edit" aria-hidden="true"></i></a>
+                             <a
+                                href="/mobile-operation-crew-dev/deactivateUser?userId=RAVI.KUMAR&amp;mocGroup=11&amp;userRole=Operator"
+                                class="btn btn-danger btn-sm"  data-toggle="tooltip" title="Deactivate"> <i class="fa fa-trash-o"aria-hidden="true"></i></a>
+                             </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Differential Backup</td>
+                        <td>Monthly</td>
+                        <td>Router</td>
+                        <td>TPCODL</td>
+                        <td></td>
+                        <td>2025-<br>12-01</td>
+                        <td>Inactive</td>
+                     </tr>
+                    <tr>
+                        <th>7</th>
+                        <td>Full backup</td>
+                        <td>Daily</td>
+                        <td>Bandwidth</td>
+                        <td>TPCODL</td>
+                        <td></td>
+                        <td>2025-<br>09-30</td>
+                        <td>Active</td>
+                        <td>
+                          <div>
+                          <a
+                            data-mocGroup="11" data-name1="Ravi Kumar" href="/mobile-operation-crew-dev/editUserDetails?userId=RAVI.KUMAR&amp;mocGroup=11&amp;userRole=Operator&amp;userName=Ravi%20Kumar" 
+                            class="btn btn-warning btn-sm" data-toggle="tooltip" title="edit Moc User"><i class="fa fa-edit" aria-hidden="true"></i></a>
+                          <a
+                             href="/mobile-operation-crew-dev/deactivateUser?userId=RAVI.KUMAR&amp;mocGroup=11&amp;userRole=Operator" class="btn btn-danger btn-sm"  data-toggle="tooltip" title="Deactivate">
+                            <i class="fa fa-trash-o" aria-hidden="true"></i></a>
+                           </div>
+                        </td>
+                    </tr>
+                       <tr>
+                            <td>8</td>
+                            <td>Incremental Backup</td>
+                            <td>Weekly</td>
+                            <td>Switches</td>
+                            <td>TPCODL</td>
+                            <td></td>
+                            <td>2025-<br>12-01</td>
+                            <td>Active</td>
+                            <td>
+                               <div>
+                                 <a
+                                   data-mocGroup="11" data-name1="Ravi Kumar" href="/mobile-operation-crew-dev/editUserDetails?userId=RAVI.KUMAR&amp;mocGroup=11&amp;userRole=Operator&amp;userName=Ravi%20Kumar" 
+                                   class="btn btn-warning btn-sm" data-toggle="tooltip" title="edit Moc User"><i class="fa fa-edit" aria-hidden="true"></i></a>
+                                            
+                                  <a
+                                    href="/mobile-operation-crew-dev/deactivateUser?userId=RAVI.KUMAR&amp;mocGroup=11&amp;userRole=Operator"
+                                    class="btn btn-danger btn-sm"  data-toggle="tooltip" title="Deactivate"> <i class="fa fa-trash-o"aria-hidden="true"></i></a>
+                                 </div>
+                            </td>
+                        </tr>
+                        <tr>
+                          <td colspan="3">Showing 8 to 16 of 16 entries</td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td aria-label="Page navigation example"  colspan="3">
+                            <ul class="pagination">
+                              <li class="page-item"><a class="page-link" href="Report.html" style="color: black;">Previous</a></li>
+                              <li class="page-item" ><a class="page-link" href="Report.html" style="color: black;">1</a></li>
+                              <li class="page-item"><a class="page-link" href="Report2.html" style="color: black;" >2</a></li>
+                              <li class="page-item"><a class="page-link" href="Report2.html" style="color: black;" >Next</a></li>
+                            </ul>
+                          </td>-->
+                              

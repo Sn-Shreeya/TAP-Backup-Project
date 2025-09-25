@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{TAP.css}">
+    <title>TAP Project</title>
+</head>
+  <body>
+ <div id="partition">
+      <div class="box5">
+         <img src="image.png" style="height:750px;width:800px;">
+             <div class="boxchild">
+                 <img th:src="@{/images/D&it.png}" style="margin-top:-40px;">
+                 <h1 style="margin-top:-10px;font-style: italic;">Welcome to</h1>
+                 <div class="button">
+                  <button class="btn btn-primary" type="button">TRACK TAP BACKUP</button>
+              </div>
+              <h6 style="margin-top:290px;">__________ TP Odisha Discom _________</h6>
+            </div>
+      </div>
+      <div class="box6">
+        <div class="wheel"></div>
+         <div id="bg-color">
+              <div  class="design-form">
+                  <h1><strong>Hello!</strong>&nbsp;Welcome Back.</h1>
+           <form th:action="@{/loginPage}" th:object="${login}" method="post">
+              <div class="mb-3">
+                  <i class="fa-solid fa-user"></i>
+                  <label for="exampleInputUserName1" class="form-label required"><strong>User Name <span style="color: red;">*</span></strong></label>
+                  <input type="text" class="form-control" th:field="*{userName}" id="exampleInputUserName1" required>
+               </div>
+              <div class="mb-3">
+                  <i class="fa-solid fa-key"></i>
+                  <label for="exampleInputPassword1" class="form-label required"><strong>Password <span style="color: red;">*</span></strong></label>
+                  <input type="password" class="form-control" th:field="*{password}" id="exampleInputPassword1" required>
+              </div>
+              <div class="mb-3">
+                   <i class="fa-solid fa-address-book"></i>
+                   <label for="exampleInputDiscom" class="form-lable required"><strong>Discom <span style="color: red;">*</span></strong></label>
+                   <select class="form-select" aria-label="Default select example" th:field="*{discom}" required>
+                      <option selected value="TPCODL">TPCODL</option>
+                      <option value="TPNODL">TPNODL</option>
+                      <option value="TPSODL">TPSODL</option>
+                      <option value="TPWODL">TPWODL</option>
+                   </select>
+              </div>
+              <div class="button">
+                  <div class="d-grid gap-2">
+                    <button  type="submit" id="submit" class="btn btn-primary" >Login</button>
+                  </div>
+                </div>
+           </form>
+      </div>
+  </div>
+  <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+    -->
+    </div>
+    </div>
+   
+  </body>
+</html>

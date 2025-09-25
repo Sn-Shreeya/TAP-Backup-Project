@@ -1,0 +1,199 @@
+.text{
+    margin-left:-780px;
+    color: white;
+    font-size:small;
+}
+.logo{
+    margin-left:20px;
+    margin-bottom: 5px;
+}
+.boxes{
+    display:flex;
+}
+.box1{
+    height:640px;
+    width: 1000px;
+    background: #195599;
+    border:1px black solid;
+    color: white;
+}
+.box2{
+    height:40px;
+    width:1300px;
+    background-color:whitesmoke;
+    margin-top: 20px;
+    margin-left:10px;
+    margin-right: 14px;
+}
+ a:visited{
+    color:white;
+}
+a:hover{
+   color: orange;                 /*when mouse is clicked*/
+}
+a:active{
+    color:green;
+ }
+ 
+ul{
+    margin-top: 8px;
+    display: grid;
+    gap: 20px;
+}
+.design{
+    background-color:#195599e6; 
+    color: white;
+    /*border:1px black solid; */
+    align-items: center;
+}
+.linkdesign{
+    color: white;
+    text-decoration: none;
+    
+}
+.liststyle{
+    list-style-type:none;
+    font-weight: 500;
+    transition: 0.2s ease-out;
+}
+#botton{
+    width:1200px;
+    margin-top: 20px;
+    margin-left:30px;
+    border-radius: 15px 15px 15px 15px;
+}
+#inputbox{
+    margin-top:30px;
+    margin-left:30px;
+}
+
+.inputstyle{
+    display: flex;
+}
+.box3{
+    height:540px;
+    width:1250px;
+    background-color:whitesmoke;
+    margin-top: 30px;
+    margin-left: 30px;
+    margin-right: 14px;
+    border-radius: 5px 5px 5px 5px;
+    box-shadow: 0px 0px 10px 1px black;
+    resize: both;
+}
+.tabledesign{
+    background-color:#195599e6;
+    color: white;
+    height: 50px;
+    width: 1050px;
+    margin-top: 30px;
+    margin-left: 30px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+.box4{
+    height:580px;
+    width:8000px;
+    background-color:whitesmoke;
+    margin-top: 25px;
+    margin-left: 30px;
+    margin-right: 14px;
+    border-radius: 5px 5px 5px 5px;
+    box-shadow: 0px 0px 10px 1px black;
+    resize: both;
+    overflow: auto;
+}
+
+.item{
+    text-align: center;
+}
+*{
+    margin: 0;
+    border: border-box;
+}
+#partition{
+    display: flex;
+}
+.box5{
+    height:50px;
+    width: 50px;
+    opacity: 0.85;
+    position: absolute;
+}
+img{
+    width: 50%;
+}
+.boxchild{
+    position: absolute;
+    top: 0;
+    left:0;
+    height:750px;
+    width:800px;
+    background: #195599ac; 
+    background-image:linear-gradient(rgb(4, 0, 255));
+    text-align: center;
+    padding: 64px 130px 0px 120px;
+    color: white;
+}
+.box6{
+    height:50px;
+    width: 50px;
+    align-items:center;
+}
+
+.design-form{
+    height: 200px;
+    width: 400px;
+    color: #195599; 
+    margin-left: 900px;
+    margin-top:100px;
+    opacity:-5rem;
+}
+.button{
+    size: 1000px;
+}
+.wheel{
+    background-image:url(konark-wheel.png);
+    position: absolute;
+    left:700px;
+    width: 200px;
+    opacity: 0.2;
+    height: 200px;
+    background-size: cover;
+    animation: normal;
+    
+}
+.text{
+    margin-left: -560px;
+    color: white;
+    font-size:small;
+}
+.logo{
+    margin-left: 50px;
+}
+.boxes{
+    display:flex;
+}
+.box7{
+    height:600px;
+    width:1300px;
+    background-color:whitesmoke;
+    margin-top: 25px;
+    margin-left: 30px;
+    margin-right: 14px;
+    border-radius: 5px 5px 5px 5px;
+    box-shadow: 0px 0px 10px 1px black;
+    resize: both;
+}
+.box8{
+    height:290px;
+    width:1250px;
+    background-color:whitesmoke;
+    margin-top: 25px;
+    margin-left: 30px;
+    margin-right: 14px;
+    border-radius: 5px 5px 5px 5px;
+    box-shadow: 0px 0px 10px 1px black;
+    resize: both;
+    overflow: auto;
+}

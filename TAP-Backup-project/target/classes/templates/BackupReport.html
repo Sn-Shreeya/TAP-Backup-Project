@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{TAP.css}">
+    <title>TAP Project</title>
+</head>
+<body>
+  <div>
+    <nav class="navbar navbar-light" style="background-color:#195599; ">
+      <div class="container-fluid">
+        <div class="logo">
+          <i class="fa-solid fa-list " style="color: red;"></i>
+          <img th:src="@{/images/D&it.png}" style="height:70px; width:70px;">
+        </div>
+        <div class="text">
+          <h2><b>TRACK TAP BACKUP</b></h2>
+        </div>
+        <form class="d-flex">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-primary" type="submit" style="color: wheat;">Search</button>
+        </form>
+       </div>
+      </nav>
+     </div>
+    <div class="boxes">
+     <div class="box1">
+          <div class="slide">
+              <ul>
+                <li class="liststyle"> <a th:href="@{/BackupDetail}"  class="linkdesign"><i class="fa-solid fa-square-plus"></i>&nbsp;
+                  Backup Detail </a></li>
+                <li class="liststyle"> <a th:href="@{/Br}"  class="linkdesign"><i class="fa-solid fa-file"></i>&nbsp;
+                  Backup Report</a></li>
+                <li  class="liststyle"><a th:href="@{/register}" class="linkdesign"><i class="fa-solid fa-file"></i>&nbsp;
+                 Report</a></li>
+             </ul>
+          </div>
+        </div>
+         <div>
+           <div class="box7"> 
+            <form th:action="@{/backupReport}" method="post"> 
+               <div class="inputstyle">
+                   <div class="col-md-4" id="inputbox">
+                        <label for="issue_to" class="form-label required"><b>Start Date:<span style="color: red;">*</span></b></label> 
+                        <input type="date" class="form-control" id="validTo"   name="startDate"  placeholder="Enter Start Date" required onchange="checkDate()" maxlength="10" min="2025-02-15">
+                   </div>
+                   <div class="col-md-4" id="inputbox">
+                        <label for="issue_to" class="form-label required"><b>End Date:<span style="color: red;">*</span></b></label> 
+                        <input type="date" class="form-control" id="validTo"  name="endDate"  placeholder="Enter End Date" required onchange="checkDate()" maxlength="10" min="2025-02-15">
+                   </div>
+                   <div class="text-center col-md-2" style="margin-top: 60px">
+                      <button class="btn btn-success btn-sm" data-bs-toggle="modal"
+                         data-bs-target="#exampleModal" id="submit" name="submit"
+                         type="submit">Generate</button>
+                   </div>
+               </div><br><br><br>
+          <div class="box8">
+            <div class="col-md-9" >
+                 <h3 class="tabledesign" style="color:window;">GENERATED BACKUP REPORT</h3>
+                  <table id="example" class="table table-striped" style="width:100%">
+                      <thead>
+                        <tr>
+                          <th>SL No.</th>
+                          <th>Application Name</th>
+                          <th>Backup Type</th>
+                          <th>Backup Duration in Minutes</th>
+                          <th>Backup Frequency</th>
+                          <th>Tape Drive Location</th>
+                          <th>Backup Timestamp</th>
+                          <th>Network Infrastructure</th>
+                          <th>Retention Period</th>
+                          <th>Backup Requested By</th>
+                          <th>Backup Taken By</th>
+                          <th>Source Server/Computer IP/Name</th>
+                          <th>Discom</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                       <tbody>
+                         <tr th:each="emp: ${data}">
+                           <td  th:text="${empStat.index+1}"/>
+                           <td th:text = "${emp.application_Name}"></td>
+                           <td th:text = "${emp.backup_Type}"></td>
+                           <td th:text = "${emp.backup_Duration_in_Minutes}"></td>
+                           <td th:text = "${emp.backup_Frequency}"></td>
+                           <td th:text = "${emp.tape_Drive_Loction}"></td>
+                           <td th:text = "${emp.backup_Timestamp}"></td>
+                           <td th:text = "${emp.network_Infrastructure}"></td>
+                           <td th:text = "${emp.retention_Period}"></td>
+                           <td th:text = "${emp.backup_Requested_By}"></td>
+                           <td th:text = "${emp.backup_Taken_by}"></td>
+                           <td th:text = "${emp.source_Server}"></td>
+                           <td th:text = "${emp.discom}"></td>
+                           <td th:text = "${emp.status}"></td>
+                         </tr>
+                      </tbody>
+                    </table>
+                    </div>
+               </div>
+               </form>
+             </div>
+           </div>
+          </div>
+      </body>
+      </html>
